@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CloakPaste for the Microsoft Store. Filled and packed by araclar/msix.py from the signed, smoke-tested
+     Nuitka dist folder; {SURUM} is SURUM with a fourth part 0. Identity exactly as reserved in Partner
+     Center (do not change). The Store signs the package after certification. -->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap uap3 desktop rescap">
+
+  <Identity Name="GelkanSoft.CloakPaste"
+            Publisher="CN=CD6574DC-1CF2-482E-84CF-C82CF6F207C2"
+            Version="{SURUM}"
+            ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>CloakPaste</DisplayName>
+    <PublisherDisplayName>Gelkansoft</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-us" />
+    <Resource Language="tr-tr" />
+  </Resources>
+
+  <Applications>
+    <Application Id="CloakPaste" Executable="CloakPaste.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="CloakPaste"
+                          Description="Warns before sensitive data from the clipboard reaches an AI chat"
+                          BackgroundColor="transparent"
+                          Square150x150Logo="Assets\Square150x150Logo.png"
+                          Square44x44Logo="Assets\Square44x44Logo.png" />
+      <Extensions>
+        <!-- 5.16.5 one-click activation link from the key e-mail; fills the License page only -->
+        <uap:Extension Category="windows.protocol">
+          <uap:Protocol Name="gelkansoft-cloakpaste">
+            <uap:DisplayName>CloakPaste</uap:DisplayName>
+          </uap:Protocol>
+        </uap:Extension>
+        <!-- the exe inside WindowsApps cannot be started by path: Claude's MCP command is this alias -->
+        <uap3:Extension Category="windows.appExecutionAlias" Executable="CloakPaste.exe"
+                        EntryPoint="Windows.FullTrustApplication">
+          <uap3:AppExecutionAlias>
+            <desktop:ExecutionAlias Alias="cloakpaste.exe" />
+          </uap3:AppExecutionAlias>
+        </uap3:Extension>
+        <!-- "Start with Windows": off until the user switches it on in Windows Settings > Startup apps -->
+        <desktop:Extension Category="windows.startupTask" Executable="CloakPaste.exe"
+                           EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="CloakPasteStartup" Enabled="false" DisplayName="CloakPaste" />
+        </desktop:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <Capability Name="internetClient" />
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

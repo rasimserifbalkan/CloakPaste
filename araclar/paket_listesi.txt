@@ -1,0 +1,59 @@
+# 8.5 allow list: every top-level file and folder of build/CloakPaste.dist (folders end with "/").
+# derle.py stops the release when the dist has an entry that is not here, or lacks one that is.
+# Update only on purpose, with the reason in tasks/todo.md (a new pip package in the shared Python
+# once pulled numpy, +27.6 MB, into the 1.0.4 build without any code change).
+# Taken from the 1.0.4 dist on 2026-10-09; case is ignored.
+_asyncio.pyd
+_bz2.pyd
+_cffi_backend.pyd
+_ctypes.pyd
+_decimal.pyd
+_hashlib.pyd
+_lzma.pyd
+_multiprocessing.pyd
+_overlapped.pyd
+_queue.pyd
+_socket.pyd
+_ssl.pyd
+_uuid.pyd
+_win32sysloader.pyd
+_wmi.pyd
+_zoneinfo.pyd
+_zstd.pyd
+certifi/
+charset_normalizer/
+CloakPaste.exe
+cryptography/
+httptools/
+jsonschema_specifications/
+libcrypto-3.dll
+libffi-8.dll
+libssl-3.dll
+msvcp140.dll
+msvcp140_1.dll
+msvcp140_2.dll
+pasteguard/
+pydantic_core/
+pyexpat.pyd
+PySide6/
+pyside6.abi3.dll
+python3.dll
+python314.dll
+pywintypes314.dll
+qt6core.dll
+qt6gui.dll
+qt6network.dll
+qt6svg.dll
+qt6widgets.dll
+rpds/
+select.pyd
+shiboken6/
+shiboken6.abi3.dll
+unicodedata.pyd
+vcruntime140.dll
+vcruntime140_1.dll
+watchfiles/
+websockets/
+win32api.pyd
+win32job.pyd
+yaml/
