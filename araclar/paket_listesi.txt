@@ -4,6 +4,7 @@
 # once pulled numpy, +27.6 MB, into the 1.0.4 build without any code change).
 # Taken from the 1.0.4 dist on 2026-10-09; case is ignored.
 _asyncio.pyd
+_brotli.pyd
 _bz2.pyd
 _cffi_backend.pyd
 _ctypes.pyd
@@ -49,6 +50,7 @@ rpds/
 select.pyd
 shiboken6/
 shiboken6.abi3.dll
+tzdata/
 unicodedata.pyd
 vcruntime140.dll
 vcruntime140_1.dll

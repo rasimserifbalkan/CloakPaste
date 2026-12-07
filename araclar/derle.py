@@ -252,9 +252,27 @@ def duman_testi(imzali):
                 if not (log.exists() and "started" in log.read_text(encoding="utf-8")):
                     sys.exit(f"smoke test: tray start {n}/{DUMAN_ACILIS} did not come up in time: not released")
                 tepsi_lisans += re.findall(r"license: (\w+)", log.read_text(encoding="utf-8"))[-1:]
-                # Closed the way the installer asks (polite taskkill, 5.6): it must end by itself
+                # Closed the way the installer asks (polite WM_CLOSE, 5.6): it must end by itself
                 # with 0. Killing it here hid an access violation on every exit.
-                subprocess.run(["taskkill", "/PID", str(surec.pid)], capture_output=True, timeout=30)
+                import ctypes, ctypes.wintypes
+                _u32 = ctypes.windll.user32
+                _qwins = []
+                @ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.wintypes.HWND, ctypes.wintypes.LPARAM)
+                def _cb(hwnd, _):
+                    _p = ctypes.wintypes.DWORD()
+                    _u32.GetWindowThreadProcessId(hwnd, ctypes.byref(_p))
+                    if _p.value == surec.pid:
+                        _cls = ctypes.create_unicode_buffer(256)
+                        _u32.GetClassNameW(hwnd, _cls, 256)
+                        if "QWindow" in _cls.value:
+                            _qwins.append(hwnd)
+                    return True
+                _u32.EnumWindows(_cb, 0)
+                if _qwins:
+                    for _h in _qwins:
+                        _u32.PostMessageW(_h, 0x0010, 0, 0)
+                else:
+                    subprocess.run(["taskkill", "/PID", str(surec.pid)], capture_output=True, timeout=30)
                 try:
                     kod = surec.wait(DUMAN_SURE)
                 except subprocess.TimeoutExpired:
